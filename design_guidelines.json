@@ -1,0 +1,129 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Barlow Condensed, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-6xl md:text-8xl font-black uppercase tracking-tighter",
+        "h2": "text-4xl md:text-6xl font-bold uppercase tracking-tight",
+        "h3": "text-2xl md:text-4xl font-bold uppercase",
+        "body": "text-base md:text-lg font-medium leading-relaxed",
+        "caption": "text-sm font-bold uppercase tracking-widest text-muted-foreground"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#3b82f6",
+          "foreground": "#ffffff"
+        },
+        "secondary": {
+          "DEFAULT": "#1e293b",
+          "foreground": "#ffffff"
+        },
+        "accent": {
+          "DEFAULT": "#06b6d4",
+          "foreground": "#000000"
+        },
+        "background": "#020617",
+        "foreground": "#f8fafc",
+        "card": "#0f172a",
+        "border": "#1e293b",
+        "muted": "#334155"
+      },
+      "gradients": {
+        "hero": "bg-gradient-to-b from-transparent via-background/80 to-background",
+        "card": "bg-gradient-to-br from-white/5 to-white/0 border border-white/10",
+        "active": "bg-gradient-to-r from-blue-600 to-cyan-500"
+      }
+    },
+    "spacing": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "section_padding": "py-20 md:py-32",
+      "grid_gap": "gap-6 md:gap-8"
+    },
+    "visual_enhancers": {
+      "radius": "rounded-none",
+      "shadows": {
+        "glow": "shadow-[0_0_20px_rgba(59,130,246,0.5)]",
+        "card": "shadow-xl shadow-black/20"
+      },
+      "glass": "backdrop-blur-xl bg-black/40 border border-white/10",
+      "borders": "border border-white/10"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-blue-700 uppercase font-bold tracking-wider px-8 py-4 rounded-none transition-all duration-300 hover:skew-x-[-10deg]",
+      "secondary": "bg-transparent border border-white/20 text-white hover:bg-white/10 uppercase font-bold tracking-wider px-8 py-4 rounded-none transition-all duration-300",
+      "ghost": "text-white/70 hover:text-white uppercase font-bold tracking-wider transition-colors"
+    },
+    "cards": {
+      "player": "group relative overflow-hidden bg-card border border-white/5 hover:border-primary/50 transition-all duration-500",
+      "match": "bg-card/50 backdrop-blur-sm border border-white/10 p-6 hover:bg-card/80 transition-all",
+      "news": "group relative aspect-[4/3] overflow-hidden bg-card"
+    },
+    "inputs": {
+      "default": "bg-white/5 border-white/10 text-white placeholder:text-white/30 focus:border-primary focus:ring-1 focus:ring-primary rounded-none h-12"
+    }
+  },
+  "layout_strategies": {
+    "landing_page": {
+      "hero": "Full screen video/image background, heavy gradient overlay at bottom. Huge typography 'FC REGION'. Countdown timer floating in glass container.",
+      "matches_grid": "Tetris grid: Featured match takes 2 cols, list of upcoming matches takes 1 col.",
+      "squad_section": "Horizontal scroll or dense grid of player cards with hover reveal effects."
+    },
+    "admin_panel": {
+      "layout": "Sidebar navigation (left), Top bar (breadcrumbs/user), Main content area (white/gray bg for contrast or dark mode if preferred).",
+      "tables": "Dense data tables, row hover effects, action menus on right."
+    }
+  },
+  "feature_specs": {
+    "pitch_visualization": {
+      "type": "8v8",
+      "container": "aspect-[2/3] bg-green-900/20 border-2 border-white/20 relative rounded-lg overflow-hidden",
+      "markings": "Absolute positioned white lines (center circle, penalty box) with opacity-30",
+      "player_node": "w-12 h-12 rounded-full bg-primary border-2 border-white shadow-glow flex items-center justify-center text-xs font-bold z-10 cursor-pointer hover:scale-110 transition-transform",
+      "formation_logic": "Use absolute positioning percentages. Example 3-2-2: GK(50%, 90%), DEF(20%, 75%), DEF(50%, 75%), DEF(80%, 75%), MID(35%, 50%), MID(65%, 50%), FWD(35%, 25%), FWD(65%, 25%)"
+    },
+    "language": {
+      "locale": "uk-UA",
+      "direction": "ltr",
+      "static_text_rules": "All hardcoded text MUST be in Ukrainian. Example: 'Matchday' -> 'День Матчу', 'Squad' -> 'Склад', 'News' -> 'Новини'."
+    }
+  },
+  "image_urls": {
+    "hero_bg": "https://images.unsplash.com/photo-1762013315117-1c8005ad2b41?q=85&w=1920&auto=format&fit=crop",
+    "match_action": "https://images.unsplash.com/photo-1706675780107-7c43cc487928?q=85&w=800&auto=format&fit=crop",
+    "fans": "https://images.unsplash.com/photo-1735587804724-5d9511bce0cd?q=85&w=800&auto=format&fit=crop",
+    "pitch_texture": "https://www.transparenttextures.com/patterns/grass.png",
+    "placeholders": {
+      "player": "https://ui-avatars.com/api/?name=Player&background=0D8ABC&color=fff&size=256",
+      "logo": "https://ui-avatars.com/api/?name=FC+Region&background=transparent&color=fff&size=128&font-size=0.33"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'framer-motion', 'date-fns', 'clsx', 'tailwind-merge' immediately.",
+    "2. THEME: Force dark mode in tailwind config. Set background to #020617 (Slate 950) or similar deep navy.",
+    "3. LANGUAGE: STRICTLY use Ukrainian for all UI text. Use Google Translate if needed for specific terms.",
+    "4. PITCH: Create a reusable 'Pitch8v8' component. It should accept an array of players and render them on the field.",
+    "5. ADMIN: Build the Admin Panel using standard shadcn/ui components but styled to match the dark theme (or keep it clean light/dark neutral).",
+    "6. ANIMATION: Use framer-motion for page transitions and scroll reveals. The site must feel 'energetic'.",
+    "7. NAVIGATION: Public nav should be transparent/glass. Admin nav should be solid sidebar.",
+    "8. DATA: Mock data should be realistic Ukrainian names (e.g., Shevchenko, Zinchenko, Mudryk)."
+  ],
+  "universal_guidelines": [
+    "Do not use generic centered layouts.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Every interaction needs micro-animations.",
+    "Use 'sonner' for toasts.",
+    "Components MUST use named exports.",
+    "Pages MUST use default exports."
+  ]
+}
