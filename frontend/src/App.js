@@ -1,53 +1,66 @@
-import { useEffect } from "react";
-import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { Toaster } from "@/components/ui/sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Public Pages
+import HomePage from "@/pages/HomePage";
+import SquadPage from "@/pages/SquadPage";
+import PlayerProfilePage from "@/pages/PlayerProfilePage";
+import MatchesPage from "@/pages/MatchesPage";
+import MatchDetailsPage from "@/pages/MatchDetailsPage";
+import LeagueTablePage from "@/pages/LeagueTablePage";
+import StatisticsPage from "@/pages/StatisticsPage";
+import NewsPage from "@/pages/NewsPage";
+import NewsDetailPage from "@/pages/NewsDetailPage";
+import GalleryPage from "@/pages/GalleryPage";
+import JoinTeamPage from "@/pages/JoinTeamPage";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+// Admin Pages
+import AdminLoginPage from "@/pages/admin/AdminLoginPage";
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+import AdminPlayers from "@/pages/admin/AdminPlayers";
+import AdminMatches from "@/pages/admin/AdminMatches";
+import AdminLeague from "@/pages/admin/AdminLeague";
+import AdminNews from "@/pages/admin/AdminNews";
+import AdminGallery from "@/pages/admin/AdminGallery";
+import AdminApplications from "@/pages/admin/AdminApplications";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+// Layout
+import PublicLayout from "@/layouts/PublicLayout";
+import AdminLayout from "@/layouts/AdminLayout";
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Public Routes */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/squad" element={<SquadPage />} />
+          <Route path="/player/:id" element={<PlayerProfilePage />} />
+          <Route path="/matches" element={<MatchesPage />} />
+          <Route path="/match/:id" element={<MatchDetailsPage />} />
+          <Route path="/league" element={<LeagueTablePage />} />
+          <Route path="/statistics" element={<StatisticsPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:id" element={<NewsDetailPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/join" element={<JoinTeamPage />} />
+        </Route>
+
+        {/* Admin Routes */}
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/players" element={<AdminPlayers />} />
+          <Route path="/admin/matches" element={<AdminMatches />} />
+          <Route path="/admin/league" element={<AdminLeague />} />
+          <Route path="/admin/news" element={<AdminNews />} />
+          <Route path="/admin/gallery" element={<AdminGallery />} />
+          <Route path="/admin/applications" element={<AdminApplications />} />
+        </Route>
+      </Routes>
+      <Toaster position="top-right" />
+    </BrowserRouter>
   );
 }
 
